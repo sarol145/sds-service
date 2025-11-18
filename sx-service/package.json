@@ -1,0 +1,111 @@
+{
+  "name": "sx-service",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "~9.4.4",
+    "@sap/xssec": "^4",
+    "express": "^5",
+    "helmet": "8.1.0",
+    "sds-utils": "file:../sds-utils/sds-utils-1.0.0.tgz",
+    "sx-model": "file:../sx-model/sx-model-1.0.0.tgz",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.15.0",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "@sap/hdi-deploy": "^5.5.1",
+    "eslint": "^9.27.0",
+    "husky": "^9.1.7"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
+        },
+        "db": "hana"
+      },
+      "uaa": {
+        "kind": "xsuaa"
+      },
+      "auth": {
+        "[production]": {
+          "kind": "xsuaa",
+          "strategy": "JWT",
+          "uaa": {
+            "tags": "xsuaa"
+          }
+        },
+        "[development]": {
+          "strategy": "mock",
+          "users": {
+            "admin": {
+              "roles": [
+                "Admin",
+                "Viewer"
+              ]
+            }
+          }
+        }
+      },
+      "db": {
+        "[production]": {
+          "kind": "hana",
+          "vcap": {
+            "label": "service-manager"
+          }
+        },
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": "db.sqlite"
+          }
+        },
+        "model": [
+          "db",
+          "srv"
+        ],
+        "vcap": {
+          "label": "service-manager"
+        },
+        "pool": {
+          "min": 0,
+          "max": 1000,
+          "acquireTimeoutMillis": 10000,
+          "softIdleTimeoutMillis": 30000,
+          "idleTimeoutMillis": 30000
+        }
+      },
+      "i18n": {
+        "for_sqlite": [
+          "en",
+          "de",
+          "fr",
+          "vi"
+        ]
+      }
+    },
+    "hana": {
+      "deploy-format": "hdbtable"
+    },
+    "fiori": {
+      "preview": true
+    },
+    "server": {
+      "index": true
+    },
+    "features": {
+      "skip_unused": false,
+      "serve_on_root": true
+    }
+  }
+}
